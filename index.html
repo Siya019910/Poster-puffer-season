@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Puffer Season × Hennessy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100vw;
+    height: 100dvh; /* Using dvh handles native mobile browser search bar bugs */
+    overflow: hidden;
+    background: #050301;
+    font-family: 'Cormorant Garamond', serif;
+    position: fixed; /* Prevents bounce pulling mechanics on mobile iOS/Android */
+  }
+
+  .poster {
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(ellipse at 50% 0%, #2a1200 0%, #0d0600 50%, #050301 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grain */
+  .poster::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-size:160px;
+    opacity:.35;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* Gold glow top */
+  .glow {
+    position:absolute;
+    top:-40px; left:50%;
+    transform:translateX(-50%);
+    width:80vw; height:200px;
+    border-radius:50%;
+    background:radial-gradient(ellipse, rgba(201,168,76,0.25) 0%, transparent 70%);
+    z-index:2;
+    animation:pulse 5s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from{opacity:.7;} to{opacity:1;} }
+
+  /* Smoke blobs */
+  .blob {
+    position:absolute;
+    border-radius:50%;
+    filter:blur(40px);
+    pointer-events:none;
+    z-index:2;
+  }
+  .b1{width:120px;height:120px;background:rgba(139,58,15,0.18);left:5%;top:30%;animation:drift 7s ease-in-out infinite alternate;}
+  .b2{width:80px;height:80px;background:rgba(201,168,76,0.1);right:8%;top:40%;animation:drift 9s ease-in-out infinite alternate-reverse;}
+  @keyframes drift{from{transform:translate(0,0);}to{transform:translate(10px,-15px);}}
+
+  /* Safe proportional division */
+  .top    { flex: 0 0 auto; position:relative; z-index:10; }
+  .middle { flex: 1 1 auto; position:relative; z-index:10; display:flex; flex-direction:column; justify-content:space-evenly; min-height:0; }
+  .bottom { flex: 0 0 auto; position:relative; z-index:10; padding-bottom: env(safe-area-inset-bottom, 0); }
+
+  /* TOP: Kozo tag + title */
+  .kozo-tag {
+    display:block;
+    text-align:center;
+    font-family:'Space Mono',monospace;
+    font-size:clamp(6px,1.8vw,9px);
+    letter-spacing:3px;
+    color:rgba(201,168,76,0.5);
+    text-transform:uppercase;
+    padding: clamp(8px,2vh,16px) 16px clamp(4px,1vh,6px);
+    border-bottom:1px solid rgba(201,168,76,0.1);
+  }
+
+  .hero {
+    text-align:center;
+    padding: clamp(4px,1.2vh,10px) 16px 0;
+  }
+
+  .puffer-outline {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(46px,14vw,75px);
+    line-height:.88;
+    color:transparent;
+    -webkit-text-stroke:1.5px #C9A84C;
+    letter-spacing:3px;
+    display:block;
+  }
+
+  .puffer-fill {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(46px,14vw,75px);
+    line-height:.88;
+    color:#C9A84C;
+    letter-spacing:3px;
+    display:block;
+    text-shadow:0 0 30px rgba(201,168,76,.4);
+  }
+
+  .times-x {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(12px,3.5vw,18px);
+    color:#F5E6C8;
+    letter-spacing:5px;
+    font-style:italic;
+    font-weight:300;
+    display:block;
+    margin:1px 0;
+  }
+
+  .hennessy {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(28px,9vw,45px);
+    color:#F5E6C8;
+    letter-spacing:8px;
+    display:block;
+    opacity:.9;
+  }
+
+  /* MIDDLE sections */
+  .divider {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding: clamp(4px,1vh,10px) 20px;
+  }
+  .div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.3),transparent);}
+  .div-dia{width:5px;height:5px;background:#C9A84C;transform:rotate(45deg);flex-shrink:0;}
+
+  .theme-row {
+    text-align:center;
+    padding: 0 16px;
+  }
+  .theme-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(14px,4vw,20px);
+    font-weight:600;
+    color:#F0D080;
+    letter-spacing:3px;
+  }
+  .theme-sub {
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(8.5px,2.2vw,11px);
+    color:rgba(245,230,200,.45);
+    letter-spacing:1px;
+    display:block;
+    margin-top:2px;
+  }
+
+  /* Genre badges */
+  .badges {
+    display:flex;
+    gap:6px;
+    justify-content:center;
+    padding:0 16px;
+    flex-wrap:wrap;
+  }
+  .badge {
+    font-family:'Space Mono',monospace;
+    font-size:clamp(6px,1.6vw,8px);
+    letter-spacing:2px;
+    padding:3px 8px;
+    border:1px solid rgba(139,58,15,.6);
+    color:#B05020;
+    text-transform:uppercase;
+    border-radius:2px;
+  }
+
+  /* Lineup */
+  .lineup {
+    padding:0 16px;
+  }
+  .sec-label {
+    font-family:'Space Mono',monospace;
+    font-size:clamp(6px,1.5vw,8px);
+    letter-spacing:3px;
+    color:rgba(201,168,76,.4);
+    text-transform:uppercase;
+    text-align:center;
+    display:block;
+    margin-bottom: clamp(3px,0.6vh,6px);
+  }
+  .artist-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+    justify-content:center;
+    margin-bottom:3px;
+  }
+  .artist {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(10px,3vw,14px);
+    font-weight:600;
+    color:#F5E6C8;
+    padding:2px 8px;
+    border:1px solid rgba(201,168,76,.2);
+    border-radius:2px;
+    background:rgba(201,168,76,.05);
+  }
+  .artist.star {
+    color:#F0D080;
+    border-color:rgba(201,168,76,.45);
+    font-size:clamp(11px,3.2vw,15px);
+  }
+  .genre-tag {
+    font-family:'Space Mono',monospace;
+    font-size:clamp(5px,1.3vw,7px);
+    letter-spacing:2px;
+    color:rgba(139,58,15,.8);
+    text-transform:uppercase;
+    text-align:center;
+    display:block;
+    margin-bottom:2px;
+  }
+
+  /* Cocktails */
+  .cocktails {
+    padding:0 16px;
+  }
+  .cocktail-grid {
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:4px;
+  }
+  .c-item { text-align:center; }
+  .c-icon { font-size:clamp(12px,3.5vw,18px); display:block; }
+  .c-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(5.5px,1.4vw,7.5px);
+    color:rgba(201,168,76,.45);
+    font-style:italic;
+    line-height:1.1;
+    margin-top:2px;
+  }
+
+  /* BOTTOM */
+  .info-strip {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:6px;
+    padding:0 16px clamp(4px,1vh,8px);
+  }
+  .i-card {
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(201,168,76,.12);
+    border-radius:4px;
+    padding:5px 4px;
+    text-align:center;
+  }
+  .i-label {
+    font-family:'Space Mono',monospace;
+    font-size:clamp(5px,1.3vw,7px);
+    letter-spacing:2px;
+    color:rgba(201,168,76,.35);
+    text-transform:uppercase;
+    display:block;
+  }
+  .i-val {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(9.5px,2.6vw,12px);
+    font-weight:600;
+    color:#F5E6C8;
+    display:block;
+  }
+  .tbc { color:rgba(201,168,76,.35); font-style:italic; }
+
+  .footer-strip {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: clamp(4px,1vh,8px) 16px clamp(6px,1.5vh,12px);
+    border-top:1px solid rgba(201,168,76,.1);
+  }
+  .f-brand {
+    font-family:'Space Mono',monospace;
+    font-size:clamp(5px,1.3vw,7px);
+    letter-spacing:2px;
+    color:rgba(201,168,76,.25);
+    text-transform:uppercase;
+  }
+  .f-sponsor {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(7.5px,2vw,9.5px);
+    font-style:italic;
+    color:rgba(201,168,76,.25);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="glow"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="top">
+    <span class="kozo-tag">Kozo Travel &amp; Tourism Pty Ltd · Presents</span>
+    <div class="hero">
+      <span class="puffer-outline">PUFFER</span>
+      <span class="puffer-fill">SEASON</span>
+      <span class="times-x">×</span>
+      <span class="hennessy">HENNESSY</span>
+    </div>
+  </div>
+
+  <div class="middle">
+    <div class="divider"><div class="div-line"></div><div class="div-dia"></div><div class="div-line"></div></div>
+
+    <div class="theme-row">
+      <span class="theme-name">✦ LIQUID GOLD ✦</span>
+      <span class="theme-sub">A Seasonal Festival of Culture, Cognac &amp; Class · Never Stop. Never Settle.</span>
+    </div>
+
+    <div class="badges">
+      <span class="badge">Amapiano</span>
+      <span class="badge">Maskandi</span>
+      <span class="badge">Hip Hop</span>
+    </div>
+
+    <div class="lineup">
+      <span class="sec-label">✦ Artist Lineup ✦</span>
+      <span class="genre-tag">— Amapiano —</span>
+      <div class="artist-row">
+        <span class="artist star">Kabza De Small</span>
+        <span class="artist star">Leehleza</span>
+      </div>
+      <span class="genre-tag">— Culture / Maskandi —</span>
+      <div class="artist-row">
+        <span class="artist">Sjava</span>
+        <span class="artist">Big Zulu</span>
+      </div>
+      <span class="genre-tag">— Hip Hop —</span>
+      <div class="artist-row">
+        <span class="artist">Maglera Doe Boy</span>
+      </div>
+    </div>
+
+    <div class="cocktails">
+      <span class="sec-label">✦ Liquid Gold Cocktails ✦</span>
+      <div class="cocktail-grid">
+        <div class="c-item"><span class="c-icon">🥂</span><span class="c-name">Liquid Gold Royale</span></div>
+        <div class="c-item"><span class="c-icon">🔥</span><span class="c-name">Golden Ember</span></div>
+        <div class="c-item"><span class="c-icon">🍯</span><span class="c-name">Honey Luxe</span></div>
+        <div class="c-item"><span class="c-icon">☕</span><span class="c-name">Golden Hour Espresso</span></div>
+        <div class="c-item"><span class="c-icon">✨</span><span class="c-name">Midas Touch</span></div>
+        <div class="c-item"><span class="c-icon">🌿</span><span class="c-name">Rooibos Gold Spritz</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="divider"><div class="div-line"></div><div class="div-dia"></div><div class="div-line"></div></div>
+    <div class="info-strip">
+      <div class="i-card">
+        <span class="i-label">📍 Venue</span>
+        <span class="i-val tbc">Johannesburg · TBC</span>
+      </div>
+      <div class="i-card">
+        <span class="i-label">📅 Date</span>
+        <span class="i-val tbc">Coming Soon</span>
+      </div>
+      <div class="i-card">
+        <span class="i-label">🎟️ Entry</span>
+        <span class="i-val tbc">TBC</span>
+      </div>
+    </div>
+    <div class="footer-strip">
+      <span class="f-brand">Kozo Travel &amp; Tourism</span>
+      <span class="f-sponsor">Sponsored by Hennessy South Africa ✦</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
